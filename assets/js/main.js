@@ -193,7 +193,17 @@ function handleFormSubmit(e){
         }, 3000);
     }
 
-    window.open(zapLink, '_blank');
+    window.open(zapLink, '_blank', 'noopener,noreferrer');
+
+    // WhatsApp remains available even if CRM capture is disabled or unavailable.
+    if (window.crypto?.randomUUID) {
+        const payload = {id: crypto.randomUUID(), name:nome, company:empresa,
+            email, service:servico, source:origem, message:mensagem,
+            website:form.querySelector('[name="website"]')?.value || ''};
+        fetch('/api/crm?action=capture', {method:'POST', keepalive:true,
+            headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload)
+        }).catch(() => {/* The WhatsApp path already opened. */});
+    }
 }
 const form = document.querySelector('form');
 if(form && form.hasAttribute('onsubmit')) {

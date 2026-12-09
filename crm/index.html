@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>2Type CRM | Área comercial</title>
+<link rel="stylesheet" href="/crm/style.css"><script src="/crm/app.js" defer></script>
+</head>
+<body>
+<header class="top"><a href="/" class="brand"><i>2</i><span>2TYPE <small>CRM</small></span></a><button id="logout" class="quiet" hidden>Sair</button></header>
+<main>
+ <section id="entry" class="auth" aria-labelledby="auth-title">
+  <p class="eyebrow">ÁREA DA EQUIPE</p><h1 id="auth-title">Acesse seu CRM</h1>
+  <p>Contatos, propostas e próximos passos da 2Type em um só lugar.</p>
+  <form id="login"><label>E-mail<input type="email" name="email" required maxlength="254" autocomplete="username"></label>
+  <label>Senha<input type="password" name="password" required maxlength="256" autocomplete="current-password"></label>
+  <button type="submit">Entrar</button></form>
+ </section>
+ <p id="status" aria-live="polite" role="status"></p>
+ <section id="agenda" hidden aria-labelledby="agenda-title">
+  <div class="title"><div><p class="eyebrow">PAINEL DA EQUIPE</p><h1 id="agenda-title">Demandas e compromissos</h1><p id="agenda-sub"></p></div><button id="add-task" hidden>+ Atribuir demanda</button></div>
+  <div class="filters"><label>Mostrar<select id="task-filter"><option value="open">Em aberto</option><option value="done">Concluídos</option><option value="all">Todos</option></select></label>
+  <label id="assignee-filter-wrap" hidden>Responsável<select id="assignee-filter"></select></label></div>
+  <div id="tasks" class="tasks"></div>
+ </section>
+ <section id="workspace" hidden aria-labelledby="workspace-title">
+  <div class="title"><div><p class="eyebrow">ÁREA COMERCIAL</p><h1 id="workspace-title">Seu funil de vendas</h1><p>Saiba quem precisa de retorno e acompanhe cada negociação.</p></div><button id="add">+ Novo contato</button></div>
+  <div class="stats" aria-label="Resumo dos contatos carregados">
+   <div><span>Em andamento</span><strong id="active">0</strong></div>
+   <div><span>Retornos até hoje</span><strong id="due">0</strong></div>
+   <div><span>Valor em negociação</span><strong id="total">R$ 0</strong></div>
+  </div>
+  <div class="filters"><label>Buscar<input id="search" type="search" placeholder="Nome, empresa ou serviço"></label><label>Etapa<select id="filter"></select></label></div>
+  <p class="board-tip">Toque em um contato para editar ou mudar a etapa.</p>
+  <div class="board" id="board"></div><button id="more" class="quiet" hidden>Carregar mais contatos</button>
+ </section>
+ <dialog id="task-editor" aria-labelledby="task-editor-title">
+  <div class="dialog-top"><h2 id="task-editor-title">Atribuir demanda</h2><button id="close-task" type="button" class="quiet">Fechar</button></div>
+  <form id="task-form">
+   <div class="form-grid">
+    <label>Título<input name="title" maxlength="160" required></label>
+    <label>Responsável<select name="assignee_id" id="assignee" required></select></label>
+    <label>Tipo<select name="kind"><option value="task">Demanda</option><option value="appointment">Compromisso</option></select></label>
+    <label>Data e hora<input name="due_at" type="datetime-local" required></label>
+    <label>Situação<select name="status"><option value="open">Em aberto</option><option value="done">Concluído</option></select></label>
+   </div>
+   <label>Detalhes<textarea name="details" rows="3" maxlength="2000"></textarea></label>
+   <p id="task-status" aria-live="polite" role="status"></p><button type="submit">Salvar</button>
+  </form>
+ </dialog>
+ <dialog id="editor" aria-labelledby="editor-title">
+  <div class="dialog-top"><h2 id="editor-title">Novo contato</h2><button id="close" type="button" class="quiet">Fechar</button></div>
+  <form id="lead-form">
+   <div class="form-grid"><label>Nome<input name="name" required maxlength="120"></label><label>Empresa<input name="company" maxlength="160"></label>
+   <label>E-mail<input name="email" type="email" maxlength="254"></label><label>WhatsApp / telefone<input name="phone" type="tel" maxlength="40"></label>
+   <label>Serviço de interesse<input name="service" maxlength="100" placeholder="Ex.: Site institucional"></label><label>Origem<input name="source" maxlength="100" placeholder="Ex.: Instagram"></label>
+   <label>Etapa<select name="stage" id="stage"></select></label><label>Valor estimado (R$)<input name="amount" type="number" step="0.01" min="0" max="21474836.47" inputmode="decimal"></label>
+   <label>Próximo retorno<input name="follow_up" type="date"></label></div>
+   <div id="received" hidden><strong>Mensagem recebida pelo site</strong><p id="message"></p></div>
+   <label>Notas do atendimento<textarea name="notes" rows="3" maxlength="4000"></textarea></label>
+   <p id="editor-status" aria-live="polite" role="status"></p><button type="submit">Salvar contato</button>
+  </form>
+ </dialog>
+</main>
+</body>
+</html>
