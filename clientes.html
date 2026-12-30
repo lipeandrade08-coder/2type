@@ -6,17 +6,17 @@
   <!-- Primary Meta Tags -->
   <title>Clientes | Portfólio de Sucesso | 2Type</title>
   <meta name="title" content="Clientes | Portfólio de Sucesso | 2Type" />
-  <meta name="description" content="Conheça as empresas que escalaram seus negócios com as soluções de tecnologia e marketing digital da 2Type. Veja nossos cases de sucesso." />
+  <meta name="description" content="Conheça os clientes e os produtos próprios da 2Type: soluções de tecnologia, desenvolvimento e marketing digital." />
   <meta name="keywords" content="clientes 2type, portfólio 2type, cases de sucesso, empresas de tecnologia, parceiros" />
   <meta name="author" content="2Type" />
-  <link rel="canonical" href="https://www.twotype.com/clientes.html" />
+  <link rel="canonical" href="https://www.2typetecnologia.com.br/clientes.html" />
 
   <!-- Open Graph -->
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://www.twotype.com/clientes.html" />
+  <meta property="og:url" content="https://www.2typetecnologia.com.br/clientes.html" />
   <meta property="og:title" content="Nossos Clientes | 2Type" />
   <meta property="og:description" content="Veja as empresas que transformaram seus resultados através do nosso ecossistema digital." />
-  <meta property="og:image" content="https://www.twotype.com/assets/images/og_image_2type.jpg" />
+  <meta property="og:image" content="https://www.2typetecnologia.com.br/assets/images/og_image_2type.jpg" />
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
@@ -113,6 +113,33 @@
       .trust-numbers{flex-direction:column;gap:40px}
       .clients-cta{padding:60px 20px}
     }
+
+    .client-brand-logo{width:100%;max-width:184px;height:90px;object-fit:contain;padding:8px;background:#fff;border-radius:10px;position:relative}
+    .case-link{text-decoration:none}
+    .case-link:focus-visible{outline:3px solid var(--purple-light);outline-offset:4px}
+    .case-link-label{font-size:.73rem;font-weight:600;color:var(--purple-light);position:relative}
+    .logo-card .logo-mark{max-width:100%;object-fit:contain}
+    .products-section{margin-top:88px}
+    .products-section .clients-intro{margin-bottom:40px}
+    .products-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .product-card{padding-top:55px;text-align:center;justify-content:flex-start}
+    .product-icon{display:block;width:90px;height:90px;object-fit:cover;border-radius:22px;box-shadow:0 12px 28px rgba(0,0,0,.26);position:relative}
+    .product-tag{background:rgba(34,211,238,.13);border-color:rgba(34,211,238,.30);color:#67e8f9}
+    .product-copy{font-size:.85rem;line-height:1.65;color:rgba(255,255,255,.64);position:relative;max-width:230px}
+    @media(max-width:768px){
+      .logos-grid,.products-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible;gap:12px;scroll-snap-type:none;padding-bottom:0}
+      .logo-card{max-width:none;min-width:0;width:100%;padding:44px 14px 23px;gap:10px;min-height:184px}
+      .logo-tag{top:10px;right:8px;font-size:.57rem;padding:3px 7px}
+      .logo-card .logo-mark{max-width:100%;height:64px!important}
+      .client-brand-logo{height:64px;padding:5px}
+      .logo-name{font-size:.9rem}.logo-sector{font-size:.66rem}
+      .product-icon{width:72px;height:72px;border-radius:18px}
+      .product-copy{font-size:.75rem}
+      .products-section{margin-top:60px}
+      .clients-intro{margin-bottom:36px}
+    }
+    @media(max-width:360px){.logo-card{padding-inline:10px}.logo-tag.product-tag{font-size:.52rem}}
+    @media(prefers-reduced-motion:reduce){.logo-card,.logo-card::before,.logo-card::after{transition:none}}
   </style>
 </head>
 <body>
@@ -166,16 +193,25 @@
     <div class="clients-intro reveal">
       <div class="section-label" style="justify-content:center"><div class="section-label-line"></div>Portfólio de Clientes<div class="section-label-line"></div></div>
       <h2 class="section-title">Clientes <span class="accent">ativos</span></h2>
-      <p class="section-desc">Cada logo abaixo representa uma parceria real, um projeto entregue e um negócio transformado.</p>
+      <p class="section-desc">Conheça as empresas que confiam na 2Type para desenvolver sua presença digital.</p>
     </div>
 
     <div class="logos-grid" id="logos-grid">
-
       <div class="logo-card reveal">
         <div class="logo-tag">Ativo</div>
-        <img src="assets/images/clients/2typecontrollogo.png" alt="2Type Control" class="logo-mark" style="background:transparent; width:auto; height:80px; border-radius:0;"/>
-        <div class="logo-name">2Type Control</div>
+        <img src="assets/images/clients/resitamix.webp" alt="Concreto Resitamix" class="client-brand-logo" width="356" height="133" loading="lazy"/>
+        <div class="logo-name">Resitamix</div>
+        <div class="logo-sector">Concreto usinado</div>
       </div>
+      <a href="https://concresulconcreto.com.br/" target="_blank" rel="noopener noreferrer" class="logo-card reveal reveal-delay-1 case-link" aria-label="Visitar o site da Concresul">
+        <div class="logo-tag">Ativo</div>
+        <img src="assets/images/clients/concresul.webp" alt="Concresul" class="client-brand-logo" width="400" height="282" loading="lazy"/>
+        <div class="logo-name">Concresul</div>
+        <div class="logo-sector">Concreto usinado</div>
+        <span class="case-link-label">Visitar site ↗</span>
+      </a>
+
+
 
       <div class="logo-card reveal reveal-delay-1">
         <div class="logo-tag">Ativo</div>
@@ -219,6 +255,36 @@
       </a>
 
     </div>
+    <section class="products-section" aria-labelledby="products-title">
+      <div class="clients-intro reveal">
+        <div class="section-label" style="justify-content:center"><div class="section-label-line"></div>Desenvolvimento próprio<div class="section-label-line"></div></div>
+        <h2 class="section-title" id="products-title">Produtos <span class="accent">da 2Type</span></h2>
+        <p class="section-desc">Sistemas criados pela nossa equipe para simplificar a gestão e transformar rotinas em tecnologia.</p>
+      </div>
+      <div class="logos-grid products-grid" id="products-grid">
+        <article class="logo-card product-card reveal">
+          <div class="logo-tag product-tag">Produto próprio</div>
+          <img src="assets/images/clients/alva-app.webp" class="product-icon" alt="Ícone do Alva" width="192" height="192" loading="lazy"/>
+          <div class="logo-name">Alva</div>
+          <div class="logo-sector">Gestão financeira</div>
+          <p class="product-copy">Organização de receitas, despesas e finanças em um só lugar.</p>
+        </article>
+        <article class="logo-card product-card reveal reveal-delay-1">
+          <div class="logo-tag product-tag">Produto próprio</div>
+          <img src="assets/images/clients/2type-hub.webp" class="product-icon" alt="Ícone do 2Type Hub" width="240" height="240" loading="lazy"/>
+          <div class="logo-name">2Type Hub</div>
+          <div class="logo-sector">Gestão de equipe</div>
+          <p class="product-copy">Demandas, prazos, calendário de marketing e acompanhamento das entregas.</p>
+        </article>
+        <article class="logo-card product-card reveal reveal-delay-2">
+          <div class="logo-tag product-tag">Produto próprio</div>
+          <img src="assets/images/clients/2typecontrollogo.png" alt="2Type Control" class="logo-mark" style="background:transparent;width:auto;height:80px;border-radius:0;" loading="lazy"/>
+          <div class="logo-name">2Type Control</div>
+          <div class="logo-sector">Gestão de restaurantes</div>
+          <p class="product-copy">Solução digital para facilitar a operação de restaurantes.</p>
+        </article>
+      </div>
+    </section>
   </div>
 
   <!-- CTA -->
